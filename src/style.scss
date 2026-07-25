@@ -1,0 +1,263 @@
+@charset "utf-8";
+@use "sass:map";
+@import url("https://cdn.jsdelivr.net/npm/destyle.css@1.0.15/destyle.css");
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Italiana&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans+JP:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
+/*
+ * font-family: "Noto Sans JP", sans-serif;
+ * font-family: "Montserrat", sans-serif;
+ * font-family: "Bodoni Moda", serif;
+ * font-family: "Plus Jakarta Sans", sans-serif;
+ * font-family: "Italiana", sans-serif;
+ * font-family: "Inter", sans-serif;
+ */
+
+$breakpoints: (
+  splandscape: '(orientation: landscape) and (max-width: 667px)',
+  mmxxs: 'max-width: 375px',
+  mmxs: 'max-width: 480px',
+  mms: 'max-width: 568px',
+  mm: 'max-width: 820px',
+  mml: 'max-width: 1023px',
+  mmxl: 'max-width: 1366px',
+  pcs: 'max-width: 1400px',
+  pc: 'max-width: 1600px',
+  pclmax: 'max-width: 1600px',
+  pclmin: 'min-width: 1801px',
+  //pc_hover: '(hover: hover) and (pointer: fine) and (min-width: 1025px)'
+  pc_hover: '(hover: hover) and (pointer: fine)'
+);
+
+@mixin media-breakpoint($breakpoint-name) {
+  // マップからブレークポイントの値を取得
+  $breakpoint-value: map.get($breakpoints, $breakpoint-name);
+
+  // 指定されたブレークポイント名が存在するかチェック
+  @if ($breakpoint-value) {
+    // 取得した値をそのままメディアクエリの条件部分として使う
+    @media only screen and (#{$breakpoint-value}) {
+      @content;
+    }
+  } @else {
+    // 存在しないブレークポイント名が指定された場合はエラー
+    @error "`#{$breakpoint-name}` というブレークポイントは `$breakpoints` マップに存在しません。";
+  }
+}
+
+$gutter_1: 4vw;
+
+body {
+  color: #313131;
+  font-family: "Inter", "Noto Sans JP", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.02rem;
+
+  background-color: #fff;
+  overscroll-behavior: none;
+}
+
+.top {
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: 0.06rem;
+  text-align: center;
+
+  align-items: center;
+  background-image: url('https://8344d0083b78f49b.lolipop.jp/img/s9p5/codioful-formerly-gradienta-m_7p45JfXQo-unsplash.webp');
+  background-size: cover;
+  display: flex;
+  height: 100svh;
+  justify-content: center;
+  margin: 0 0 50svh;
+  padding: 4vw;
+  position: relative;
+  z-index: 1;
+
+  .scroll {
+    font-size: 16px;
+    letter-spacing: normal;
+
+    bottom: 80px;
+    position: absolute;
+    z-index: 1;
+  }
+
+  @include media-breakpoint(mml) {
+    font-size: clamp(1.875rem, 1.277rem + 2.55vw, 3rem);
+  }
+}
+
+h1 {
+  font-size: 48px;
+  font-weight: 600;
+  text-align: center;
+  
+  align-items: center;
+  display: flex;
+  height: 15svh;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+
+  @include media-breakpoint(mm) {
+    font-size: 24px;
+
+    height: 8svh;
+  }
+
+  @include media-breakpoint(mms) {
+    position: static;
+  }
+}
+
+.section--01 {
+  padding: 0 $gutter_1;
+  position: relative;
+  z-index: 2;
+
+  @include media-breakpoint(mm) {
+    padding-bottom: 0;
+  }
+
+  & + .section--01 {
+    margin: -33vh 0 0;
+
+    @include media-breakpoint(mms) {
+      margin: 4vw 0 0;
+    }
+
+    @include media-breakpoint(splandscape) {
+      margin: 4vw 0 0;
+    }
+  }
+
+  .section-inner {
+    align-items: center;
+    background-color: #f1f1e9;
+    display: flex;
+    height: 80svh;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0;
+    position: relative;
+    width: 100%;
+    // will-change: transform, opacity, filter;
+
+    @include media-breakpoint(mm) {
+      height: 89svh;
+    }
+
+    @include media-breakpoint(mms) {
+      height: auto;
+    }
+
+    @include media-breakpoint(splandscape) {
+      height: auto;
+    }
+  }
+
+  .section-contents {
+    color: #313131;
+
+    align-items: stretch;
+    display: flex;
+    height: 100%;
+    justify-content: center;
+    width: 100%;
+
+    @include media-breakpoint(mml) {
+      display: flex;
+      flex-flow: column;
+      justify-content: space-between;
+    }
+
+    & > div {
+      width: 50%;
+    }
+
+    & > :nth-child(1) {
+      padding: 60px min(60px, 3vw);
+      width: 100%;
+      
+      @include media-breakpoint(mm) {
+        padding: 20px;
+      }
+
+      div {
+        color: #09ad00;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 500;
+
+        @include media-breakpoint(mm) {
+          font-size: clamp(0.75rem, 0.539rem + 0.9vw, 1rem);
+        }
+      }
+
+      h2 {
+        font-size: 40px;
+        font-weight: 500;
+        margin: 10px 0 0 -3px;
+
+        @include media-breakpoint(mm) {
+          font-size: clamp(1.5rem, 0.868rem + 2.7vw, 2.25rem);
+        }
+      }
+
+      p {
+        margin: 60px 0 0;
+
+        @include media-breakpoint(mm) {
+          margin: 20px 0 0;
+        }
+      }
+
+      p:nth-of-type(1) {
+        font-size: 14px;
+
+        @include media-breakpoint(mm) {
+          font-size: clamp(0.75rem, 0.539rem + 0.9vw, 1rem);
+          line-height: 1.6;
+        }
+      }
+
+      p:nth-of-type(2) {
+        font-size: max(14px, 0.78vw);
+        letter-spacing: 0.02rem;
+        line-height: 1.8;
+
+        margin: 20px 0 0;
+        
+        @include media-breakpoint(mm) {
+          font-size: clamp(0.75rem, 0.539rem + 0.9vw, 1rem);
+          line-height: 1.6;
+
+          margin: 10px 0 0;
+        }
+      }
+    }
+
+    & > :nth-child(2) {
+      flex-shrink: 0.8;
+      width: 100%;
+      max-width: 1400px;
+
+      img {
+        object-fit: cover;
+        height: 100%;
+        width: 100%;
+      }
+    }
+  }
+}
+
+.eoc--01 {
+  align-items: center;
+  display: flex;
+  height: 100svh;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
